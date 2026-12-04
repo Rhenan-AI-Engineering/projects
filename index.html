@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Portal de Aplicações — Ambiente de Testes</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --text:#1c2333; --muted:#5b6479; --line:#d9dfec;
+    --brand:#1f3864; --accent:#2e75b6; --ok:#177245; --okbg:#e3f4ea; --off:#8a5a00; --offbg:#fff3d6;
+    --warnbg:#fff8e1; --warnline:#e0a100;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#10141f; --card:#182033; --text:#e8ecf6; --muted:#9aa5bf; --line:#2a3550;
+      --brand:#9db8e8; --accent:#5aa0e6; --ok:#6fd49a; --okbg:#143124; --off:#f0c36a; --offbg:#3a2e12;
+      --warnbg:#2b2410; --warnline:#b88a14; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:2rem 1rem 3rem}
+  h1{margin:0 0 .25rem;font-size:1.65rem;color:var(--brand)}
+  .sub{margin:0 0 1.4rem;color:var(--muted)}
+  .notice{background:var(--warnbg);border-left:4px solid var(--warnline);border-radius:6px;padding:.8rem 1rem;margin:0 0 1.6rem;font-size:.95rem}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem}
+  .card h2{margin:0;font-size:1.2rem;color:var(--brand);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;white-space:nowrap}
+  .pill.on{background:var(--okbg);color:var(--ok)} .pill.off{background:var(--offbg);color:var(--off)}
+  .desc{margin:0;color:var(--muted);font-size:.93rem}
+  .q{margin:0;font-style:italic;font-size:.93rem}
+  .card h3{margin:.3rem 0 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .card ul{margin:0;padding-left:1.1rem;font-size:.92rem}
+  .card li{margin:.15rem 0}
+  .btn{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;font-weight:600;border-radius:8px;padding:.65rem 1rem;background:var(--accent);color:#fff;border:0}
+  .btn:hover{filter:brightness(1.08)}
+  .btn[aria-disabled="true"]{background:var(--line);color:var(--muted);pointer-events:none;cursor:not-allowed}
+  .how{margin:1.8rem 0 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.93rem}
+  .how h2{margin:0 0 .4rem;font-size:1rem;color:var(--brand)}
+  .how ol{margin:.2rem 0 0;padding-left:1.2rem}
+  footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--bg);padding:.05rem .3rem;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portal de Aplicações — Ambiente de Testes</h1>
+  <p class="sub">Acesso direto aos 5 projetos (B2B e Delivery). Escolha uma aplicação para abrir.</p>
+
+  <div class="notice" role="note">
+    <strong>Ambiente de testes.</strong> Utilize <strong>apenas dados fictícios</strong>. Os endereços de túnel podem mudar após reinicializações e os dados de teste podem ser redefinidos.
+  </div>
+
+  <div class="grid" id="cards" aria-live="polite"></div>
+
+  <section class="how">
+    <h2>Como usar</h2>
+    <ol>
+      <li>Clique em <b>Abrir aplicação</b> no cartão desejado para acessar o link direto em nova aba.</li>
+      <li>Se o botão aparecer como <b>Aguardando endereço…</b>, o túnel ou serviço ainda está inicializando.</li>
+      <li>A página consulta <code>links.json</code> automaticamente a cada 60 segundos.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span id="atualizado">Carregando endereços…</span><br>
+    Atualização automática a cada minuto a partir de <code>links.json</code>.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var APPS = [
+    {
+      id: 'imovalor',
+      nome: 'imovalor',
+      desc: 'Solução B2B para avaliação e gestão de imóveis.',
+      pergunta: '“Qual é o valor estimado e o panorama do imóvel?”',
+      testes: ['Acessar a tela principal', 'Testar fluxos e cadastros de exemplo', 'Validar respostas da API']
+    },
+    {
+      id: 'jusai',
+      nome: 'jusai',
+      desc: 'Solução B2B voltada a fluxos e análises jurídicas.',
+      pergunta: '“Como organizar e consultar informações jurídicas com agilidade?”',
+      testes: ['Acessar o painel inicial', 'Executar consultas de teste', 'Conferir persistência dos registros']
+    },
+    {
+      id: 'varejai',
+      nome: 'varejai',
+      desc: 'Solução B2B para operação e inteligência de varejo.',
+      pergunta: '“Como acompanhar indicadores e rotinas do varejo?”',
+      testes: ['Abrir a aplicação', 'Simular registros de exemplo', 'Verificar comportamento do sistema']
+    },
+    {
+      id: 'delivai',
+      nome: 'delivai',
+      desc: 'Plataforma de operação e gestão para delivery.',
+      pergunta: '“Como gerenciar pedidos e operação em tempo real?”',
+      testes: ['Abrir o painel do delivai', 'Simular fluxo de pedidos', 'Validar atualização na interface']
+    },
+    {
+      id: 'deliver',
+      nome: 'deliver',
+      desc: 'Sistema focado em operação e logística de entregas.',
+      pergunta: '“Como acompanhar etapas e entregas com eficiência?”',
+      testes: ['Acessar a interface do deliver', 'Testar cenários de entrega', 'Conferir status e respostas']
+    }
+  ];
+
+  var cards = document.getElementById('cards');
+  var rodape = document.getElementById('atualizado');
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function urlSegura(u) {
+    if (typeof u !== 'string' || !u.trim()) return '';
+    try {
+      var x = new URL(u.trim());
+      return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function normalizarDados(dados) {
+    var mapa = {};
+    if (!dados || typeof dados !== 'object') return { mapa: mapa, atualizadoEm: '' };
+
+    // Suporta formato { apps: [{ id, url, online }] }
+    if (Array.isArray(dados.apps)) {
+      dados.apps.forEach(function (item) {
+        if (item && item.id) {
+          var url = urlSegura(item.url);
+          var online = item.online !== undefined ? Boolean(item.online && url) : Boolean(url);
+          mapa[item.id] = { url: url, online: online };
+        }
+      });
+    }
+
+    // Suporta formato { projects: { imovalor: "https://...", ... } }
+    if (dados.projects && typeof dados.projects === 'object') {
+      Object.keys(dados.projects).forEach(function (id) {
+        var raw = dados.projects[id];
+        var url = typeof raw === 'string' ? urlSegura(raw) : urlSegura(raw && raw.url);
+        var online = typeof raw === 'object' && raw !== null && raw.online !== undefined
+          ? Boolean(raw.online && url)
+          : Boolean(url && raw !== 'offline');
+        mapa[id] = { url: url, online: online };
+      });
+    }
+
+    return {
+      mapa: mapa,
+      atualizadoEm: dados.atualizado_em || dados.updated_at || ''
+    };
+  }
+
+  function render(dados) {
+    var normalizado = normalizarDados(dados);
+    var porId = normalizado.mapa;
+
+    cards.textContent = '';
+
+    APPS.forEach(function (app) {
+      var info = porId[app.id] || { url: '', online: false };
+      var url = urlSegura(info.url);
+      var online = Boolean(info.online && url);
+
+      var card = el('article', { 'class': 'card' });
+
+      var h2 = el('h2');
+      h2.appendChild(el('span', null, app.nome));
+      h2.appendChild(
+        el('span', { 'class': 'pill ' + (online ? 'on' : 'off') }, online ? 'No ar' : 'Indisponível')
+      );
+      card.appendChild(h2);
+
+      card.appendChild(el('p', { 'class': 'desc' }, app.desc));
+      card.appendChild(el('p', { 'class': 'q' }, app.pergunta));
+      card.appendChild(el('h3', null, 'O que testar'));
+
+      var ul = el('ul');
+      app.testes.forEach(function (t) {
+        ul.appendChild(el('li', null, t));
+      });
+      card.appendChild(ul);
+
+      var a = el('a', { 'class': 'btn' }, online ? 'Abrir aplicação' : 'Aguardando endereço…');
+      if (online) {
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else {
+        a.setAttribute('aria-disabled', 'true');
+        a.setAttribute('tabindex', '-1');
+      }
+
+      card.appendChild(a);
+      cards.appendChild(card);
+    });
+
+    if (normalizado.atualizadoEm) {
+      var d = new Date(normalizado.atualizadoEm);
+      rodape.textContent = isNaN(d.getTime())
+        ? 'Endereços carregados.'
+        : 'Endereços atualizados em ' + d.toLocaleString('pt-BR') + '.';
+    } else {
+      rodape.textContent = 'Endereços ainda não publicados.';
+    }
+  }
+
+  function carregar() {
+    fetch('links.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(render)
+      .catch(function () {
+        render(null);
+        rodape.textContent = 'Não foi possível carregar os endereços agora. Tente novamente em instantes.';
+      });
+  }
+
+  carregar();
+  setInterval(carregar, 60000);
+})();
+</script>
+</body>
+</html>
