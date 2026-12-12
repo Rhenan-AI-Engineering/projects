@@ -1,8 +1,23 @@
 {
-  "updated_at": "2026-12-04T09:10:46+00:00",
-  "projects": {
-    "imovalor": "https://tropical-fifteen-detect-function.trycloudflare.com",
-    "jusai": "https://oasis-enclosure-relaxation-breaks.trycloudflare.com",
-    "varejai": "https://intense-lime-explained-savings.trycloudflare.com"
-  }
+  "atualizado_em": "2026-12-12T10:44:23+00:00",
+  "apps": [
+    {
+      "id": "imovalor",
+      "port": 8003,
+      "url": "[2026-12-12T10:42:30+00:00] Iniciando túnel Cloudflare para 'imovalor' (127.0.0.1:8003)...\n[2026-12-12T10:42:35+00:00] Túnel 'imovalor' ativo em: https://daughters-nails-summaries-maybe.trycloudflare.com\nhttps://daughters-nails-summaries-maybe.trycloudflare.com",
+      "online": true
+    },
+    {
+      "id": "jusai",
+      "port": 8004,
+      "url": "[2026-12-12T10:43:05+00:00] Iniciando túnel Cloudflare para 'jusai' (127.0.0.1:8004)...\n[2026-12-12T10:43:11+00:00] Túnel 'jusai' ativo em: https://desktops-shareware-runner-dod.trycloudflare.com\nhttps://desktops-shareware-runner-dod.trycloudflare.com",
+      "online": true
+    },
+    {
+      "id": "varejai",
+      "port": 8005,
+      "url": "[2026-12-12T10:43:41+00:00] Iniciando túnel Cloudflare para 'varejai' (127.0.0.1:8005)...\n[2026-12-12T10:43:47+00:00] Túnel 'varejai' ativo em: https://smaller-restrict-immune-matches.trycloudflare.com\nhttps://smaller-restrict-immune-matches.trycloudflare.com",
+      "online": true
+    }
+  ]
 }
