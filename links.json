@@ -19,5 +19,11 @@
       "url": "[2026-12-12T10:43:41+00:00] Iniciando túnel Cloudflare para 'varejai' (127.0.0.1:8005)...\n[2026-12-12T10:43:47+00:00] Túnel 'varejai' ativo em: https://smaller-restrict-immune-matches.trycloudflare.com\nhttps://smaller-restrict-immune-matches.trycloudflare.com",
       "online": true
     }
-  ]
+  ],
+  "updated_at": "2026-12-12T11:01:48+0000",
+  "projects": {
+    "imovalor": "https://empirical-script-sides-dramatic.trycloudflare.com",
+    "jusai": "https://penny-noticed-alexandria-mills.trycloudflare.com",
+    "varejai": "https://grad-former-productions-resist.trycloudflare.com"
+  }
 }
